@@ -20,7 +20,7 @@ Behind Cloudflare or a proxy, choose in the settings where to read the IP from, 
 
 ## Updates
 
-The plugin checks the latest release of [StarterSecurityWP](https://github.com/BurOrub/StarterSecurityWP) on GitHub (every 6 hours) and WordPress shows the usual update notice. This is the plugin's only contact with the outside. To turn it off: `define( 'STARTER_SECURITY_UPDATE_REPO', '' );` in `wp-config.php`. On a development copy (folder with `.git`) no notice is shown. For a private repository, define `STARTER_GITHUB_TOKEN` (read-only token).
+The plugin checks the latest release of [StarterSecurityWP](https://github.com/BurOrub/StarterSecurityWP) on GitHub (every 6 hours) and WordPress shows the usual update notice. On a local development copy (a folder with `.git` on a `.local`, `.test` or `localhost` site) no notice is shown, so your repository is never replaced; a live site with a `.git` folder is updated normally. This is the plugin's only contact with the outside. To turn it off: `define( 'STARTER_SECURITY_UPDATE_REPO', '' );` in `wp-config.php`. On a development copy (folder with `.git`) no notice is shown. For a private repository, define `STARTER_GITHUB_TOKEN` (read-only token).
 
 Publishing a version: raise `Version:` in `starter-security.php` (and `STARTER_SECURITY_VERSION`), commit, `git tag vX.Y.Z`, `git push origin main vX.Y.Z`. The workflow in `.github/workflows/release.yml` builds `starter-security.zip` and attaches it to the release.
 
@@ -46,6 +46,6 @@ Dietro Cloudflare o un proxy, scegli nelle impostazioni da dove leggere l'IP, al
 
 ### Aggiornamenti
 
-Il plugin controlla l'ultima release di [StarterSecurityWP](https://github.com/BurOrub/StarterSecurityWP) su GitHub (ogni 6 ore) e WordPress mostra la notifica normale di aggiornamento. È l'unico contatto del plugin con l'esterno. Per spegnerlo: `define( 'STARTER_SECURITY_UPDATE_REPO', '' );` in `wp-config.php`. Sulle copie di sviluppo (cartella con `.git`) la notifica non compare. Per un repository privato definisci `STARTER_GITHUB_TOKEN` (token di sola lettura).
+Il plugin controlla l'ultima release di [StarterSecurityWP](https://github.com/BurOrub/StarterSecurityWP) su GitHub (ogni 6 ore) e WordPress mostra la notifica normale di aggiornamento. Sulla copia di sviluppo in locale (cartella con `.git` su un sito `.local`, `.test` o `localhost`) la notifica non compare, per non sostituire il repository; un sito online con la cartella `.git` si aggiorna normalmente. È l'unico contatto del plugin con l'esterno. Per spegnerlo: `define( 'STARTER_SECURITY_UPDATE_REPO', '' );` in `wp-config.php`. Sulle copie di sviluppo (cartella con `.git`) la notifica non compare. Per un repository privato definisci `STARTER_GITHUB_TOKEN` (token di sola lettura).
 
 Pubblicare una versione: alza `Version:` in `starter-security.php` (e `STARTER_SECURITY_VERSION`), commit, `git tag vX.Y.Z`, `git push origin main vX.Y.Z`. L'automazione in `.github/workflows/release.yml` crea `starter-security.zip` e lo allega alla release.
