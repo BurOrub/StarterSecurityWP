@@ -1,8 +1,8 @@
-# Starter Security
+# Orub Security
 
 **English** · [Italiano](#italiano)
 
-Basic hardening for sites built with Starter Theme. Every measure can be switched on and off from **Settings > Starter Security**. Deactivating the plugin puts everything back as it was (the PHP block in `uploads/` is removed).
+Basic hardening for sites built with Orub Starter Theme. Every measure can be switched on and off from **Settings > Orub Security**. Deactivating the plugin puts everything back as it was (the PHP block in `uploads/` is removed).
 
 | Measure | What it does |
 |---|---|
@@ -28,7 +28,7 @@ Publishing a version: raise `Version:` in `starter-security.php` (and `STARTER_S
 
 ## Italiano
 
-Protezioni di base per i siti con il Tema Starter. Ogni misura si accende e spegne da **Impostazioni > Starter Security**. Disattivando il plugin tutto torna come prima (il blocco PHP in `uploads/` viene tolto).
+Protezioni di base per i siti con il Tema Starter. Ogni misura si accende e spegne da **Impostazioni > Orub Security**. Disattivando il plugin tutto torna come prima (il blocco PHP in `uploads/` viene tolto).
 
 | Misura | Cosa fa |
 |---|---|

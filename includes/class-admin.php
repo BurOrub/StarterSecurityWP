@@ -25,7 +25,7 @@ class Starter_Security_Admin {
 	}
 
 	public static function menu() {
-		add_options_page( __( 'Starter Security', 'starter-security' ), __( 'Starter Security', 'starter-security' ), 'manage_options', self::PAGE, array( __CLASS__, 'render' ) );
+		add_options_page( __( 'Orub Security', 'starter-security' ), __( 'Orub Security', 'starter-security' ), 'manage_options', self::PAGE, array( __CLASS__, 'render' ) );
 	}
 
 	public static function register() {
@@ -103,7 +103,7 @@ class Starter_Security_Admin {
 		);
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Starter Security', 'starter-security' ); ?></h1>
+			<h1><?php esc_html_e( 'Orub Security', 'starter-security' ); ?></h1>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'starter_security' ); ?>
 				<table class="form-table" role="presentation">
