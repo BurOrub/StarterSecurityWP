@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Starter_Security_Hardening {
 
 	public static function init() {
-		add_action( 'init', array( __CLASS__, 'boot' ) );
+		add_action( 'init', array( __CLASS__, 'boot' ), 1 ); // Prima della sitemap, che WordPress prepara a priorità 10.
 		add_filter( 'map_meta_cap', array( __CLASS__, 'file_editor' ), 10, 2 );
 	}
 
@@ -44,6 +44,16 @@ class Starter_Security_Hardening {
 		if ( Starter_Security::on( 'users' ) ) {
 			add_action( 'template_redirect', array( __CLASS__, 'block_author_query' ), 1 );
 			add_filter( 'rest_endpoints', array( __CLASS__, 'hide_rest_users' ) );
+			// Anteprima dei link (oEmbed): l'indirizzo dell'autore contiene lo username.
+			add_filter(
+				'oembed_response_data',
+				static function ( $data ) {
+					unset( $data['author_url'], $data['author_name'] );
+
+					return $data;
+				},
+				20
+			);
 			add_filter(
 				'wp_sitemaps_add_provider',
 				static function ( $provider, $name ) {

@@ -16,11 +16,11 @@ class Starter_Security_Login {
 		add_filter( 'authenticate', array( __CLASS__, 'lock_check' ), 5, 3 );
 		add_filter( 'authenticate', array( __CLASS__, 'generic_error' ), 100, 3 );
 		add_action( 'wp_login_failed', array( __CLASS__, 'failed' ) );
-		add_action( 'wp_login', array( __CLASS__, 'success' ) );
+		// Un accesso riuscito non azzera il conto: chi ha un account suo potrebbe riazzerarlo mentre prova la password di un altro.
 	}
 
 	private static function key() {
-		return 'ss_login_' . md5( Starter_Security::ip() );
+		return 'ss_login_' . md5( Starter_Security::client() );
 	}
 
 	private static function state() {
@@ -85,9 +85,5 @@ class Starter_Security_Login {
 
 		++$data['n'];
 		set_transient( self::key(), $data, self::WINDOW );
-	}
-
-	public static function success() {
-		delete_transient( self::key() );
 	}
 }

@@ -41,7 +41,7 @@ class Starter_Security_RateLimit {
 	}
 
 	public static function rest( $result, $server, $request ) {
-		$route  = $request->get_route();
+		$route  = strtolower( $request->get_route() ); // WordPress accetta le rotte anche in maiuscolo.
 		$bucket = '';
 
 		if ( '/starter/v1/search' === $route ) {
