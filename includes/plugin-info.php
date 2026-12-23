@@ -41,7 +41,7 @@ return array(
 <p>No: è in solo segnalazione, quindi non blocca nulla.</p>
 <h4>Sostituisce un plugin di sicurezza completo?</h4>
 <p>No. Copre le protezioni di base senza appesantire il sito; firewall e scansioni restano compito dell\'hosting o di altri strumenti.</p>',
-		'changelog'    => '<h4>0.2.6</h4><ul><li>Indirizzo di accesso personalizzato: wp-login.php e wp-admin diventano "pagina non trovata".</li></ul><h4>0.2.5</h4><ul><li>Dietro un proxy, il blocco dei tentativi di accesso non si aggira più falsificando l\'indirizzo IP; per IPv6 conta la rete.</li><li>Limite alle API valido anche per gli indirizzi scritti in maiuscolo.</li><li>Nomi utente tolti anche dalla sitemap e dai dati di incorporamento delle pagine.</li></ul>
+		'changelog'    => '<h4>0.2.7</h4><ul><li>Impostazioni in inglese quando WordPress non è in italiano.</li></ul><h4>0.2.6</h4><ul><li>Indirizzo di accesso personalizzato: wp-login.php e wp-admin diventano "pagina non trovata".</li></ul><h4>0.2.5</h4><ul><li>Dietro un proxy, il blocco dei tentativi di accesso non si aggira più falsificando l\'indirizzo IP; per IPv6 conta la rete.</li><li>Limite alle API valido anche per gli indirizzi scritti in maiuscolo.</li><li>Nomi utente tolti anche dalla sitemap e dai dati di incorporamento delle pagine.</li></ul>
 <h4>0.2.4</h4><ul><li>Finestra dei dettagli completa, in italiano e in inglese: descrizione, installazione, domande frequenti e novità.</li></ul>
 <h4>0.2.3</h4><ul><li>Nuovo nome Orub Security, con icona e banner.</li></ul>
 <h4>0.2.2</h4><ul><li>"Verifica di nuovo" trova subito la versione nuova.</li></ul>
@@ -79,7 +79,7 @@ return array(
 <p>No: it is report-only, so it blocks nothing.</p>
 <h4>Does it replace a full security plugin?</h4>
 <p>No. It covers the basic protections without weighing the site down; firewall and scans are left to the hosting or to other tools.</p>',
-		'changelog'    => '<h4>0.2.6</h4><ul><li>Custom login address: wp-login.php and wp-admin become "page not found".</li></ul><h4>0.2.5</h4><ul><li>Behind a proxy, the login block can no longer be bypassed by forging the IP address; for IPv6 the network counts.</li><li>The API limit also applies to addresses written in capitals.</li><li>Usernames also removed from the sitemap and from the page embed data.</li></ul>
+		'changelog'    => '<h4>0.2.7</h4><ul><li>Settings in English when WordPress is not in Italian.</li></ul><h4>0.2.6</h4><ul><li>Custom login address: wp-login.php and wp-admin become "page not found".</li></ul><h4>0.2.5</h4><ul><li>Behind a proxy, the login block can no longer be bypassed by forging the IP address; for IPv6 the network counts.</li><li>The API limit also applies to addresses written in capitals.</li><li>Usernames also removed from the sitemap and from the page embed data.</li></ul>
 <h4>0.2.4</h4><ul><li>Complete details window, in Italian and English: description, installation, FAQ and changes.</li></ul>
 <h4>0.2.3</h4><ul><li>New name Orub Security, with icon and banner.</li></ul>
 <h4>0.2.2</h4><ul><li>"Check again" finds the new version right away.</li></ul>

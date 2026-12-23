@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Orub Security
  * Description: Protezioni di base per i siti costruiti con Orub Starter Theme: header di sicurezza, CSP in solo report, XML-RPC e utenti nascosti, login protetto, limiti alle API pubbliche.
- * Version: 0.2.6
+ * Version: 0.2.7
  * Plugin URI: https://github.com/BurOrub/StarterSecurityWP
  * Requires at least: 6.4
  * Requires PHP: 7.4
@@ -16,9 +16,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STARTER_SECURITY_VERSION', '0.2.6' );
+define( 'STARTER_SECURITY_VERSION', '0.2.7' );
 define( 'STARTER_SECURITY_FILE', __FILE__ );
 
+require_once __DIR__ . '/includes/i18n.php';
 require_once __DIR__ . '/includes/class-core.php';
 require_once __DIR__ . '/includes/class-headers.php';
 require_once __DIR__ . '/includes/class-hardening.php';

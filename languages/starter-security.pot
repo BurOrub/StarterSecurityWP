@@ -1,0 +1,212 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: starter-security\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: starter-security\n"
+
+#: includes/class-admin.php:116
+msgid "Header di sicurezza"
+msgstr ""
+
+#: includes/class-admin.php:116
+msgid "nosniff, anti-iframe (stesso sito), referrer e permessi del browser."
+msgstr ""
+
+#: includes/class-admin.php:117
+msgid "HSTS"
+msgstr ""
+
+#: includes/class-admin.php:117
+msgid "Obbliga il browser a usare HTTPS (un anno). Attivalo solo su siti già interamente in HTTPS: il browser lo ricorda a lungo."
+msgstr ""
+
+#: includes/class-admin.php:120
+msgid "Content Security Policy"
+msgstr ""
+
+#: includes/class-admin.php:123
+msgid "Solo report (non blocca nulla)"
+msgstr ""
+
+#: includes/class-admin.php:124
+msgid "Disattivata"
+msgstr ""
+
+#: includes/class-admin.php:126
+msgid "Il browser segnala cosa verrebbe bloccato, qui sotto. Non blocca niente."
+msgstr ""
+
+#: includes/class-admin.php:130
+msgid "Disattivato. Da riattivare se il cliente usa Jetpack o l'app WordPress per telefono."
+msgstr ""
+
+#: includes/class-admin.php:130
+msgid "XML-RPC"
+msgstr ""
+
+#: includes/class-admin.php:131
+msgid "Nascosta nel codice delle pagine."
+msgstr ""
+
+#: includes/class-admin.php:131
+msgid "Versione di WordPress"
+msgstr ""
+
+#: includes/class-admin.php:132
+msgid "/?author=N, elenco utenti REST e sitemap utenti non rivelano gli username a chi non è collegato."
+msgstr ""
+
+#: includes/class-admin.php:132
+msgid "Utenti non enumerabili"
+msgstr ""
+
+#: includes/class-admin.php:133
+msgid "Errore di login generico"
+msgstr ""
+
+#: includes/class-admin.php:133
+msgid "Stesso messaggio per username inesistente e password sbagliata."
+msgstr ""
+
+#: includes/class-admin.php:136
+msgid "Indirizzo di accesso"
+msgstr ""
+
+#: includes/class-admin.php:139
+msgid "Vuoto = wp-login.php. Con una parola (es. entra) si accede solo da lì; wp-login.php e wp-admin danno \"pagina non trovata\". Salva l'indirizzo nei preferiti."
+msgstr ""
+
+#: includes/class-admin.php:141
+msgid "Accesso:"
+msgstr ""
+
+#: includes/class-admin.php:146
+msgid "Dopo 5 tentativi falliti in 15 minuti l'indirizzo IP viene bloccato per il resto dei 15 minuti."
+msgstr ""
+
+#: includes/class-admin.php:146
+msgid "Limite ai tentativi di login"
+msgstr ""
+
+#: includes/class-admin.php:149
+msgid "Come leggere l'IP"
+msgstr ""
+
+#: includes/class-admin.php:152
+msgid "Diretto (predefinito)"
+msgstr ""
+
+#: includes/class-admin.php:153
+msgid "Dietro Cloudflare"
+msgstr ""
+
+#: includes/class-admin.php:154
+msgid "Dietro un proxy (X-Forwarded-For)"
+msgstr ""
+
+#: includes/class-admin.php:156
+msgid "Da cambiare solo se il sito è dietro Cloudflare o un proxy: altrimenti i limiti contano tutti i visitatori come un solo indirizzo."
+msgstr ""
+
+#: includes/class-admin.php:160
+msgid "Disattivato (Aspetto > Editor e Plugin > Editor). Gli aggiornamenti restano attivi."
+msgstr ""
+
+#: includes/class-admin.php:160
+msgid "Editor dei file"
+msgstr ""
+
+#: includes/class-admin.php:161
+msgid "Impedisce di eseguire PHP in wp-content/uploads."
+msgstr ""
+
+#: includes/class-admin.php:161
+msgid "PHP bloccato nei caricamenti"
+msgstr ""
+
+#: includes/class-admin.php:164
+msgid "Stato blocco PHP"
+msgstr ""
+
+#: includes/class-admin.php:168
+msgid "Attivo."
+msgstr ""
+
+#: includes/class-admin.php:170
+msgid "Non applicabile: il server non è Apache o LiteSpeed (nginx ignora .htaccess; serve una regola sul server)."
+msgstr ""
+
+#: includes/class-admin.php:172
+msgid "Non attivo."
+msgstr ""
+
+#: includes/class-admin.php:177
+msgid "Limiti alle API pubbliche"
+msgstr ""
+
+#: includes/class-admin.php:177
+msgid "Ricerca, preferiti e invio moduli: oltre la soglia il visitatore riceve un errore 429."
+msgstr ""
+
+#: includes/class-admin.php:182
+msgid "Segnalazioni della CSP"
+msgstr ""
+
+#: includes/class-admin.php:184
+msgid "Nessuna segnalazione. Naviga il sito e riapri questa pagina."
+msgstr ""
+
+#: includes/class-admin.php:187
+msgid "Direttiva"
+msgstr ""
+
+#: includes/class-admin.php:187
+msgid "Origine"
+msgstr ""
+
+#: includes/class-admin.php:187
+msgid "Pagina"
+msgstr ""
+
+#: includes/class-admin.php:187
+msgid "Volte"
+msgstr ""
+
+#: includes/class-admin.php:202
+msgid "Svuota segnalazioni"
+msgstr ""
+
+#: includes/class-admin.php:24
+msgid "Impostazioni"
+msgstr ""
+
+#: includes/class-admin.php:30
+#: includes/class-admin.php:30
+#: includes/class-admin.php:111
+msgid "Orub Security"
+msgstr ""
+
+#: includes/class-admin.php:73
+msgid "Non hai i permessi per farlo."
+msgstr ""
+
+#: includes/class-login.php:60
+msgid "Troppi tentativi di accesso. Riprova tra %d minuto."
+msgid_plural "Troppi tentativi di accesso. Riprova tra %d minuti."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-login.php:66
+msgid "Credenziali non corrette."
+msgstr ""
+
+#: includes/class-ratelimit.php:54
+#: includes/class-ratelimit.php:63
+msgid "Troppe richieste. Riprova tra poco."
+msgstr ""
+
+#: includes/class-updater.php:266
+msgid "Impossibile preparare la cartella del plugin aggiornato."
+msgstr ""
