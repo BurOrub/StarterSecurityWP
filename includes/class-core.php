@@ -26,6 +26,7 @@ class Starter_Security {
 			'uploads'     => 1,
 			'rate_limit'  => 1,
 			'ip_header'   => 'REMOTE_ADDR',
+			'login_slug'  => '', // Vuoto = si entra da wp-login.php come sempre.
 		);
 	}
 

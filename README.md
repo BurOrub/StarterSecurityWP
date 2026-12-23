@@ -12,6 +12,7 @@ Basic hardening for sites built with Orub Starter Theme. Every measure can be sw
 | WP version | Hidden in the page source. |
 | Users | `/?author=N`, `/wp-json/wp/v2/users` and the users sitemap do not reveal usernames to visitors who are not logged in. |
 | Login | Generic error message; IP block after 5 failed attempts in 15 minutes (wp-login and WooCommerce). |
+| Login address | Optional custom word (e.g. `site.com/enter`): wp-login.php and wp-admin (logged out) go to the 404 page. Locked out? Rename the plugin folder. |
 | File editor | Removed from the admin; updates keep working. |
 | PHP in uploads | `.htaccess` rule (Apache/LiteSpeed only; on nginx it has to be set in the server). |
 | API limits | Search 90/min, wishlist 90/min, Contact Form 7 submissions 10 every 10 min per IP. Filter `starter_security_rate_limits`. |
@@ -38,6 +39,7 @@ Protezioni di base per i siti con il Tema Starter. Ogni misura si accende e speg
 | Versione WP | Nascosta nel codice. |
 | Utenti | `/?author=N`, `/wp-json/wp/v2/users` e sitemap utenti non rivelano gli username a chi non è collegato. |
 | Login | Errore generico; blocco IP dopo 5 tentativi falliti in 15 minuti (wp-login e WooCommerce). |
+| Indirizzo di accesso | Parola a scelta (es. `sito.it/entra`): wp-login.php e wp-admin (da non collegati) portano alla pagina 404. Chiusi fuori? Rinomina la cartella del plugin. |
 | Editor file | Tolto dall'admin; gli aggiornamenti restano. |
 | PHP in uploads | Regola `.htaccess` (solo Apache/LiteSpeed; su nginx va messa nel server). |
 | Limiti API | Ricerca 90/min, preferiti 90/min, invio moduli CF7 10 ogni 10 min per IP. Filtro `starter_security_rate_limits`. |

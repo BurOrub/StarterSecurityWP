@@ -14,6 +14,8 @@ class Starter_Security_Admin {
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
+		add_action( 'add_option_' . Starter_Security::OPTION, array( __CLASS__, 'saved' ) );
+		add_action( 'update_option_' . Starter_Security::OPTION, array( __CLASS__, 'saved' ) );
 		add_action( 'admin_post_starter_security_clear_csp', array( __CLASS__, 'clear_log' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( STARTER_SECURITY_FILE ), array( __CLASS__, 'links' ) );
 	}
@@ -48,17 +50,20 @@ class Starter_Security_Admin {
 				$out[ $key ] = isset( $input[ $key ] ) && 'report' === $input[ $key ] ? 'report' : 'off';
 			} elseif ( 'ip_header' === $key ) {
 				$out[ $key ] = isset( $input[ $key ] ) && in_array( $input[ $key ], array( 'REMOTE_ADDR', 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR' ), true ) ? $input[ $key ] : 'REMOTE_ADDR';
+			} elseif ( 'login_slug' === $key ) {
+				$out[ $key ] = Starter_Security_Login_Url::sanitize( $input[ $key ] ?? '' );
 			} else {
 				$out[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
 			}
 		}
 
-		// Applica subito la regola sulla cartella dei caricamenti.
-		update_option( Starter_Security::OPTION, $out );
+		return $out;
+	}
+
+	/* Dopo il salvataggio applica subito la regola sulla cartella dei caricamenti (salvare dentro sanitize richiamerebbe sanitize all'infinito). */
+	public static function saved() {
 		delete_option( Starter_Security_Uploads::SIG );
 		Starter_Security_Uploads::sync();
-
-		return $out;
 	}
 
 	public static function clear_log() {
@@ -126,6 +131,18 @@ class Starter_Security_Admin {
 					self::checkbox( 'version', __( 'Versione di WordPress', 'starter-security' ), __( 'Nascosta nel codice delle pagine.', 'starter-security' ) );
 					self::checkbox( 'users', __( 'Utenti non enumerabili', 'starter-security' ), __( '/?author=N, elenco utenti REST e sitemap utenti non rivelano gli username a chi non è collegato.', 'starter-security' ) );
 					self::checkbox( 'login_msg', __( 'Errore di login generico', 'starter-security' ), __( 'Stesso messaggio per username inesistente e password sbagliata.', 'starter-security' ) );
+					?>
+					<tr>
+						<th scope="row"><label for="ss-login-slug"><?php esc_html_e( 'Indirizzo di accesso', 'starter-security' ); ?></label></th>
+						<td>
+							<code><?php echo esc_html( trailingslashit( home_url() ) ); ?></code><input type="text" id="ss-login-slug" class="regular-text" style="width:14em" name="<?php echo esc_attr( $name ); ?>[login_slug]" value="<?php echo esc_attr( $o['login_slug'] ); ?>" placeholder="wp-login.php">
+							<p class="description"><?php esc_html_e( 'Vuoto = wp-login.php. Con una parola (es. entra) si accede solo da lì; wp-login.php e wp-admin danno "pagina non trovata". Salva l\'indirizzo nei preferiti.', 'starter-security' ); ?></p>
+							<?php if ( '' !== $o['login_slug'] ) : ?>
+								<p><?php esc_html_e( 'Accesso:', 'starter-security' ); ?> <a href="<?php echo esc_url( Starter_Security_Login_Url::url() ); ?>"><?php echo esc_html( Starter_Security_Login_Url::url() ); ?></a></p>
+							<?php endif; ?>
+						</td>
+					</tr>
+					<?php
 					self::checkbox( 'login_limit', __( 'Limite ai tentativi di login', 'starter-security' ), __( 'Dopo 5 tentativi falliti in 15 minuti l\'indirizzo IP viene bloccato per il resto dei 15 minuti.', 'starter-security' ) );
 					?>
 					<tr>
